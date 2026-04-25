@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply min-h-screen bg-pixora-void bg-pixora-mesh font-sans text-pixora-ice antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .pixora-card {
+    @apply rounded-2xl border border-pixora-stroke/70 bg-pixora-surface/90 shadow-pixora backdrop-blur-md;
+  }
+  .pixora-btn-primary {
+    @apply rounded-xl bg-gradient-to-r from-pixora-violet-deep to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-pixora-glow transition hover:from-violet-500 hover:to-indigo-500 active:scale-[0.98];
+  }
+  .pixora-btn-ghost {
+    @apply rounded-xl border border-pixora-stroke bg-pixora-raised/80 px-4 py-2 text-sm font-medium text-pixora-dim transition hover:border-pixora-violet/40 hover:text-pixora-ice;
+  }
+  .pixora-input {
+    @apply w-full rounded-xl border border-pixora-stroke bg-pixora-deep/80 px-4 py-3 text-pixora-ice placeholder-pixora-muted outline-none transition focus:border-pixora-violet/60 focus:ring-2 focus:ring-pixora-violet-deep/25;
+  }
+  .pixora-gradient-text {
+    @apply inline-block w-max max-w-none bg-gradient-to-r from-pixora-violet via-fuchsia-400 to-pixora-cyan bg-clip-text pb-[0.08em] pl-[0.12em] pr-[0.35em] font-display font-bold text-transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 100% 100%;
+    background-position: left center;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes pixora-toast-in {
+    0% {
+      opacity: 0;
+      transform: translate3d(28px, -12px, 0) scale(0.92);
+      filter: blur(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes pixora-toast-shine {
+    0% {
+      background-position: 120% 50%;
+    }
+    100% {
+      background-position: -20% 50%;
+    }
+  }
+
+  .animate-pixora-toast-in {
+    animation: pixora-toast-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .pixora-toast-glow {
+    box-shadow:
+      0 0 0 1px rgba(167, 139, 250, 0.12),
+      0 12px 40px -12px rgba(0, 0, 0, 0.55),
+      0 0 48px -16px rgba(34, 211, 238, 0.15);
+  }
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
